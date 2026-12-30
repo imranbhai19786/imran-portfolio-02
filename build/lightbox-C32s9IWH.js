@@ -1,0 +1,1 @@
+import{r}from"./preload-helper-Dfj6oCvi.js";var t=r(null),n={open(){},close(){}},e=null;function i(r){e=document.activeElement,document.body.style.overflow=`hidden`,n.open(),t.set(r)}function a(){t.get()&&(document.body.style.overflow=``,t.set(null),n.close(),e?.focus?.({preventScroll:!0}))}export{i,n,t as r,a as t};

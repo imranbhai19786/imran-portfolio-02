@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://imranbhai19786.github.io/imran-portfolio-02/sitemap.xml

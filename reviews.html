@@ -8,19 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&amp;family=Outfit:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@1,500;1,600;1,700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=28" />
-  <script type="importmap">
-    { "imports": {
-      "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.mjs", "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-                   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
-  </script>
-  <link rel="stylesheet" href="glass.css?v=4" />
-  <link rel="stylesheet" href="reel.css?v=12" />
-  <link rel="stylesheet" href="pages.css?v=11" />
-  <link rel="stylesheet" href="theme.css?v=3" />
   <link rel="preload" as="image" href="assets/portrait/imran-hero.webp" />
   <meta name="theme-color" content="#100B20" />
-  <script src="theme.js?v=1"></script>
+  <script src="theme.js"></script>
   <link rel="canonical" href="https://imranbhai19786.github.io/imran-portfolio-02/reviews.html" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta property="og:type" content="website" />
@@ -30,57 +20,18 @@
   <meta property="og:url" content="https://imranbhai19786.github.io/imran-portfolio-02/reviews.html" />
   <meta property="og:image" content="https://imranbhai19786.github.io/imran-portfolio-02/preview.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <script type="module" crossorigin src="./build/reviews-BWwGQcwL.js"></script>
+  <link rel="modulepreload" crossorigin href="./build/preload-helper-Dfj6oCvi.js">
+  <link rel="modulepreload" crossorigin href="./build/SiteFooter-BPdQOG--.js">
+  <link rel="modulepreload" crossorigin href="./build/Closing-2LD-GVj7.js">
+  <link rel="stylesheet" crossorigin href="./build/preload-helper-CmvrOK2y.css">
+  <link rel="stylesheet" crossorigin href="./build/SiteFooter-CWrYMKe4.css">
+  <link rel="modulepreload" crossorigin href="./build/start-page-DltDeVvn.js">
+  <link rel="modulepreload" crossorigin href="./build/glass-Dq8WosB1.js">
+  <link rel="modulepreload" crossorigin href="./build/lightbox-C32s9IWH.js">
+  <link rel="modulepreload" crossorigin href="./build/work-DXtgktrK.js">
 </head>
 <body class="reel" data-page="reviews">
-  <canvas id="waves" aria-hidden="true"></canvas>
-  <div class="grain" aria-hidden="true"></div>
-
-  <header class="nav">
-    <a href="index.html" class="brand"><strong class="brand__name">IMRAN</strong></a>
-    <div class="nav__actions">
-      <button type="button" class="nav__icon nav__theme" id="themeBtn" aria-label="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="moonCut"><rect x="-4" y="-4" width="32" height="32" fill="#fff"/><circle cx="32" cy="-8" r="8" fill="#000"/></mask><circle class="sun-core" cx="12" cy="12" r="5" mask="url(#moonCut)"/><path class="rays" d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button>
-      <a href="tel:+916397435909" class="nav__icon nav__call" aria-label="Call Imran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
-      <a href="contact.html" class="nav__cta">Let&rsquo;s Talk <span aria-hidden="true">&rarr;</span></a>
-      <button type="button" class="nav__icon nav__burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
-    </div>
-  </header>
-
-  <div class="menu" id="menu" aria-hidden="true">
-    <div class="menu__inner">
-      <nav class="menu__nav" aria-label="Pages">
-      <p class="mono menu__label">Menu</p>
-      <ol class="menu__links">
-        <li style="--i:0"><a href="index.html"><em>01</em>Home</a></li>
-        <li style="--i:1"><a href="about.html"><em>02</em>About</a></li>
-        <li style="--i:2"><a href="services.html"><em>03</em>Services</a></li>
-        <li style="--i:3"><a href="work.html"><em>04</em>Work</a></li>
-        <li style="--i:4"><a href="reviews.html" class="is-active" aria-current="page"><em>05</em>Reviews</a></li>
-        <li style="--i:5"><a href="contact.html"><em>06</em>Contact</a></li>
-      </ol>
-      </nav>
-      <div class="menu__side">
-        <p class="mono menu__label">Get in touch</p>
-        <a href="mailto:imran.codewithdesign@gmail.com">imran.codewithdesign@gmail.com</a>
-        <a href="https://wa.me/916397435909" target="_blank" rel="noopener">+91 639-743-5909</a>
-        <span>DLF Phase 3, Gurugram, India</span>
-        <a href="assets/Imran-Resume.pdf?v=2" target="_blank" rel="noopener" class="btn btn--glass">Resume &nearr;</a>
-      </div>
-    </div>
-  </div>
-
-  <main id="main">
-    <section class="top score"><div><h1>What people say</h1><p class="lead">Real feedback from clients, colleagues and collaborators who have worked with me on design, web and creative projects.</p><p class="facts"><span><strong>50+</strong> projects completed</span><span><strong id="reviewCount">3</strong> client reviews</span><span><strong>100%</strong> positive feedback</span></p></div><p class="score__num" aria-label="4.7 average rating">4.7</p></section>
-    <section class="sec"><div class="chat__log talk" id="talk"></div></section>
-    <section class="sec"><div class="ghost" aria-hidden="true"><p><span>Your turn</span><span>Your turn</span><span>Your turn</span><span>Your turn</span><span>Your turn</span><span>Your turn</span><span>Your turn</span><span>Your turn</span></p><p><span>Review</span><span>Review</span><span>Review</span><span>Review</span><span>Review</span><span>Review</span><span>Review</span><span>Review</span></p><p><span>Your turn</span><span>Your turn</span><span>Your turn</span><span>Your turn</span><span>Your turn</span><span>Your turn</span><span>Your turn</span><span>Your turn</span></p></div><div class="win" data-tilt3d><div class="win__bar"><i></i><i></i><i></i><span>imran / new review</span></div>
-      <div class="win__body compose"><div><h2>Share your experience</h2><p class="soft">Your feedback helps me grow. It is saved in this browser only.</p><figure id="preview"></figure></div>
-        <form class="form" id="reviewForm"><label>Your name<input name="who" required maxlength="40" autocomplete="name" /></label><label>Company or role<input name="what" maxlength="50" autocomplete="organization" /></label><fieldset class="stars"><legend>Rating</legend><label><input type="radio" name="stars" value="1" aria-label="1 of 5" /><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.3 3.5L7 14.1 1.8 9.2l7.1-.9z"/></svg></label><label><input type="radio" name="stars" value="2" aria-label="2 of 5" /><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.3 3.5L7 14.1 1.8 9.2l7.1-.9z"/></svg></label><label><input type="radio" name="stars" value="3" aria-label="3 of 5" /><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.3 3.5L7 14.1 1.8 9.2l7.1-.9z"/></svg></label><label><input type="radio" name="stars" value="4" aria-label="4 of 5" /><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.3 3.5L7 14.1 1.8 9.2l7.1-.9z"/></svg></label><label><input type="radio" name="stars" value="5" aria-label="5 of 5" checked /><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.3 3.5L7 14.1 1.8 9.2l7.1-.9z"/></svg></label></fieldset><label>Your review<textarea name="text" rows="4" required maxlength="220"></textarea></label><button class="btn btn--solid btn--full" type="submit">Submit review</button><p class="saved" id="saved" role="status"></p></form></div></div></section>
-    <section class="close"><div class="ghost" aria-hidden="true"><p><span>Imran</span><span>Imran</span><span>Imran</span><span>Imran</span><span>Imran</span><span>Imran</span><span>Imran</span><span>Imran</span></p><p><span>Say hello</span><span>Say hello</span><span>Say hello</span><span>Say hello</span><span>Say hello</span><span>Say hello</span><span>Say hello</span><span>Say hello</span></p><p><span>Imran</span><span>Imran</span><span>Imran</span><span>Imran</span><span>Imran</span><span>Imran</span><span>Imran</span><span>Imran</span></p></div>
-      <h2>Let’s create something great for your brand.</h2><a class="pill" href="contact.html"><span>Let&rsquo;s talk</span><i aria-hidden="true"></i></a><p>Quick response, flexible pricing. Prefer chat? <a href="https://wa.me/916397435909" target="_blank" rel="noopener"><strong>WhatsApp me</strong></a></p>
-      <nav class="links" aria-label="Footer"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="reviews.html">Reviews</a><a href="contact.html">Contact</a></nav><footer class="end"><span>&copy; 2026 Imran</span><a href="https://imranbhai19786.github.io/imran-portfolio-01/">3D studio edition</a></footer>
-    </section>
-  </main>
-
-  <script type="module" src="pages.js?v=8"></script>
-  <script type="module" src="glass.js?v=2"></script>
+  <div id="root"><canvas id="waves" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div><header class="nav"><a href="index.html" class="brand"><strong class="brand__name">IMRAN</strong></a><div class="nav__actions"><button type="button" class="nav__icon nav__theme" id="themeBtn" aria-label="Switch to light theme"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="moonCut"><rect x="-4" y="-4" width="32" height="32" fill="#fff"></rect><circle cx="32" cy="-8" r="8" fill="#000"></circle></mask><circle class="sun-core" cx="12" cy="12" r="5" mask="url(#moonCut)"></circle><path class="rays" d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"></path></svg></button><a href="tel:+916397435909" class="nav__icon nav__call" aria-label="Call Imran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"></path></svg></a><a href="contact.html" class="nav__cta">Let’s Talk <span aria-hidden="true">→</span></a><button type="button" class="nav__icon nav__burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button></div></header><div class="menu" id="menu" aria-hidden="true"><div class="menu__inner"><nav class="menu__nav" aria-label="Pages"><p class="mono menu__label">Menu</p><ol class="menu__links"><li style="--i:0"><a href="index.html"><em>0<!-- -->1</em>Home</a></li><li style="--i:1"><a href="about.html"><em>0<!-- -->2</em>About</a></li><li style="--i:2"><a href="services.html"><em>0<!-- -->3</em>Services</a></li><li style="--i:3"><a href="work.html"><em>0<!-- -->4</em>Work</a></li><li style="--i:4"><a href="reviews.html" class="is-active" aria-current="page"><em>0<!-- -->5</em>Reviews</a></li><li style="--i:5"><a href="contact.html"><em>0<!-- -->6</em>Contact</a></li></ol></nav><div class="menu__side"><p class="mono menu__label">Get in touch</p><a href="mailto:imran.codewithdesign@gmail.com">imran.codewithdesign@gmail.com</a><a href="https://wa.me/916397435909" target="_blank" rel="noopener">+91 639-743-5909</a><span>DLF Phase 3, Gurugram, India</span><a href="assets/Imran-Resume.pdf?v=2" target="_blank" rel="noopener" class="btn btn--glass">Resume ↗</a></div></div></div><main id="main"><section class="top score"><div><h1>What people say</h1><p class="lead">Real feedback from clients, colleagues and collaborators who have worked with me on design, web and creative projects.</p><p class="facts"><span><strong>50+</strong> projects completed</span><span><strong id="reviewCount">3</strong> client reviews</span><span><strong>100%</strong> positive feedback</span></p></div><p class="score__num" aria-label="4.7 average rating">4.7</p></section><section class="sec"><div class="chat__log talk" id="talk"><figure class="say"><blockquote>Imran delivered a clean and modern design with strong attention to detail. Communication was smooth and the final result felt professional.</blockquote><figcaption>Startup Client<!-- --> <span>Landing Page Project, <!-- -->5<!-- -->/5</span></figcaption></figure><figure class="say"><blockquote>The graphics and layout work were creative, polished, and exactly what we needed for a stronger online presence.</blockquote><figcaption>Business Owner<!-- --> <span>Branding &amp; Graphics, <!-- -->5<!-- -->/5</span></figcaption></figure><figure class="say"><blockquote>Good design sense, easy collaboration, and thoughtful UI decisions. The project felt well handled from start to finish.</blockquote><figcaption>Creative Collaboration<!-- --> <span>UI/UX Project, <!-- -->4<!-- -->/5</span></figcaption></figure></div></section><section class="sec"><div class="ghost" aria-hidden="true"><p><span>Your turn</span><span>Your turn</span><span>Your turn</span><span>Your turn</span><span>Your turn</span><span>Your turn</span><span>Your turn</span><span>Your turn</span></p><p><span>Review</span><span>Review</span><span>Review</span><span>Review</span><span>Review</span><span>Review</span><span>Review</span><span>Review</span></p><p><span>Your turn</span><span>Your turn</span><span>Your turn</span><span>Your turn</span><span>Your turn</span><span>Your turn</span><span>Your turn</span><span>Your turn</span></p></div><div class="win" data-tilt3d=""><div class="win__bar"><i></i><i></i><i></i><span>imran / new review</span></div><div class="win__body compose"><div><h2>Share your experience</h2><p class="soft">Your feedback helps me grow. It is saved in this browser only.</p><figure class="say" id="preview"><blockquote>Your review shows up here as you type.</blockquote><figcaption>Your name<!-- --> <span>5<!-- -->/5</span></figcaption></figure></div><form class="form" id="reviewForm"><label>Your name<input required="" maxLength="40" autoComplete="name" name="who"/></label><label>Company or role<input maxLength="50" autoComplete="organization" name="what"/></label><fieldset class="stars"><legend>Rating</legend><label><input type="radio" aria-label="1 of 5" name="stars" value="1"/><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.3 3.5L7 14.1 1.8 9.2l7.1-.9z"></path></svg></label><label><input type="radio" aria-label="2 of 5" name="stars" value="2"/><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.3 3.5L7 14.1 1.8 9.2l7.1-.9z"></path></svg></label><label><input type="radio" aria-label="3 of 5" name="stars" value="3"/><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.3 3.5L7 14.1 1.8 9.2l7.1-.9z"></path></svg></label><label><input type="radio" aria-label="4 of 5" name="stars" value="4"/><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.3 3.5L7 14.1 1.8 9.2l7.1-.9z"></path></svg></label><label><input type="radio" aria-label="5 of 5" name="stars" checked="" value="5"/><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.3 3.5L7 14.1 1.8 9.2l7.1-.9z"></path></svg></label></fieldset><label>Your review<textarea name="text" rows="4" required="" maxLength="220"></textarea></label><button class="btn btn--solid btn--full" type="submit">Submit review</button><p class="saved" id="saved" role="status"></p></form></div></div></section><section class="close"><div class="ghost" aria-hidden="true"><p><span>Imran</span><span>Imran</span><span>Imran</span><span>Imran</span><span>Imran</span><span>Imran</span><span>Imran</span><span>Imran</span></p><p><span>Say hello</span><span>Say hello</span><span>Say hello</span><span>Say hello</span><span>Say hello</span><span>Say hello</span><span>Say hello</span><span>Say hello</span></p><p><span>Imran</span><span>Imran</span><span>Imran</span><span>Imran</span><span>Imran</span><span>Imran</span><span>Imran</span><span>Imran</span></p></div><h2>Let’s create something great for your brand.</h2><a class="pill" href="contact.html"><span>Let’s talk</span><i aria-hidden="true"></i></a><p>Quick response, flexible pricing. Prefer chat? <a href="https://wa.me/916397435909" target="_blank" rel="noopener"><strong>WhatsApp me</strong></a></p><nav class="links" aria-label="Footer"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="reviews.html">Reviews</a><a href="contact.html">Contact</a></nav><footer class="end"><span>© 2026 Imran</span><a href="https://imranbhai19786.github.io/imran-portfolio-01/">3D studio edition</a></footer></section></main></div>
 </body>
 </html>
