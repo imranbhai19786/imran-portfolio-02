@@ -1,2 +1,0 @@
-import{a as e,b as t}from"./preload-helper-Dfj6oCvi.js";var n=t();function r(t){t.preventDefault();let n=Object.fromEntries(new FormData(t.currentTarget)),r=`Project inquiry from ${n.name||`your portfolio`}`,i=Object.entries(n).filter(([,e])=>e).map(([e,t])=>`${e[0].toUpperCase()+e.slice(1)}: ${t}`).join(`
-`);location.href=`mailto:${e.email}?subject=${encodeURIComponent(r)}&body=${encodeURIComponent(i)}`}function i({children:e,...t}){return n.jsx(`form`,{...t,onSubmit:r,children:e})}export{i as t};
