@@ -1,0 +1,42 @@
+/* Colours of both themes. Loaded last. Dark is the default; <html data-theme="light"> switches. */
+:root { --win: #130d26; --win-bar: #21163d; --pin: #2b1a55; --outline: rgba(216, 180, 254, .42); --wall: #7446e6; --halo: rgba(216, 180, 254, .8); --btn: rgba(58, 36, 104, .7); }
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F1ECFE; --ink: #21143A; --amber: #6D3BEB; --muted: rgba(33, 20, 58, .76); --line: rgba(76, 42, 156, .2);
+  --win: #fff; --win-bar: #E4D8FD; --pin: #fff; --outline: rgba(109, 59, 235, .42); --wall: #B794FC; --halo: rgba(255, 255, 255, .95); --btn: rgba(255, 255, 255, .85);
+  --lg-tint: rgba(255, 255, 255, .62); --lg-tint-text: rgba(255, 255, 255, .7); --lg-tint-ctl: rgba(255, 255, 255, .55);
+  --lg-shine: radial-gradient(260px circle at var(--lx, 18%) var(--ly, 0%), rgba(255, 255, 255, .8), transparent 70%);
+  --lg-sheen: linear-gradient(160deg, rgba(255, 255, 255, .7), rgba(255, 255, 255, .2) 45%, rgba(216, 180, 254, .2));
+  --lg-rim: inset 1.5px 1.5px 1px -.5px #fff, inset -1px -1px 1px -.5px rgba(139, 92, 246, .3);
+  --lg-drop: 0 1px 2px rgba(76, 42, 156, .1), 0 22px 44px -24px rgba(76, 42, 156, .45);
+  --glass-line: rgba(109, 59, 235, .24);
+}
+[data-theme="light"] :is(.nav__icon, .to-top) { color: var(--ink); }
+[data-theme="light"] :is(.nav__icon, .btn--glass, .to-top):hover { background: #fff; border-color: #8B5CF6; }
+[data-theme="light"] .menu { background: radial-gradient(120% 90% at 85% 10%, rgba(183, 148, 252, .5), transparent 60%), rgba(241, 236, 254, .86); }
+[data-theme="light"] .menu__links li { border-color: var(--line); }
+[data-theme="light"] .menu__links a:is(:hover, .is-active) { background-image: linear-gradient(110deg, #6D3BEB, #8B5CF6); }
+[data-theme="light"] :is(input, textarea, select) { background: #fff !important; border-color: rgba(109, 59, 235, .32) !important; box-shadow: none; }
+[data-theme="light"] .form select option { background: #fff; }
+[data-theme="light"] ::placeholder { color: rgba(33, 20, 58, .55); }
+[data-theme="light"] .lightbox__bg { background: rgba(33, 20, 58, .45); }
+[data-theme="light"] .lightbox__dialog { background: #fff; } [data-theme="light"] .lightbox__media { background: #E9DFFE; }
+[data-theme="light"] .lightbox__x { color: #21143A; background: #E4D8FD; }
+[data-theme="light"] .cursor-ring::before { border-color: rgba(76, 42, 156, .6); }
+[data-theme="light"] .win { box-shadow: 0 50px 100px -45px rgba(76, 42, 156, .6); }
+[data-theme="light"] .ghost p { color: rgba(139, 92, 246, .12); } [data-theme="light"] .ghost p:nth-child(odd) { color: transparent; }
+[data-theme="light"] .fan__cursor { fill: #21143A; stroke: #fff; }
+[data-theme="light"] .moon b { color: #21143A; }
+
+/* theme button: a sun that turns into a moon */
+.nav__theme svg { width: 23px !important; height: 23px !important; overflow: visible; stroke-width: 1.8 !important; stroke-linecap: round; transition: rotate .7s var(--ease); }
+.nav__theme .sun-core { fill: currentColor; stroke: none; transition: r .5s var(--ease); }
+.nav__theme mask circle { transition: cx .5s var(--ease), cy .5s var(--ease); }
+.nav__theme .rays { transform-origin: 12px 12px; transition: transform .5s var(--ease), opacity .3s; }
+/* dark theme shows the sun (go light), light theme shows the moon (go dark) */
+[data-theme="light"] .nav__theme svg { rotate: -30deg; } [data-theme="light"] .nav__theme .sun-core { r: 9px; } [data-theme="light"] .nav__theme .rays { transform: scale(0); opacity: 0; } [data-theme="light"] .nav__theme mask circle { cx: 17px; cy: 7px; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { z-index: 1; }
+@media (max-width: 430px) { .nav__call { display: none; } }
+[data-theme="light"] :is(.menu__links a:not(.is-active), .menu__side, .menu__side a, .menu__side span, .menu__side .btn--glass) { color: #21143A; }
+[data-theme="light"] .menu__side a:hover { color: #6D3BEB; } [data-theme="light"] .menu__side .menu__label { color: #6D3BEB; } [data-theme="light"] .menu .btn--solid { color: #fff; }
