@@ -180,3 +180,7 @@ body:has(.is-case) .to-top { display: none; } /* it would cover the "next" butto
 .show__stage.is-link img { cursor: pointer; }
 
 @media (max-width: 600px) { .end { flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; } }
+
+/* no graphics card: a still of the hero film */
+.film.no-film { background: #090612 url("/assets/film/wide-dark.webp") right center / cover; } [data-theme="light"] .film.no-film { background-image: url("/assets/film/wide-light.webp"); }
+@media (max-aspect-ratio: 1/1) { .film.no-film { background-image: url("/assets/film/tall-dark.webp"); } [data-theme="light"] .film.no-film { background-image: url("/assets/film/tall-light.webp"); } }

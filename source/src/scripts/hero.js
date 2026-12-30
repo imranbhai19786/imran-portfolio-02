@@ -3,6 +3,7 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { HERO_TOOLS } from "./toolicons.js";
+import { strong } from "../lib/gpu.js";
 import { calm, $, clamp, mix, ease, small, isLight, watch } from "./core.js";
 
 const box = $("hero"), canvas = $("film"), onScreen = watch(box);
@@ -16,7 +17,8 @@ const paper = (w, h, draw) => { const c = document.createElement("canvas"); c.wi
 const tex = (c, srgb = true) => { const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
 
 let gl = null;
-try { gl = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" }); } catch { box.classList.add("no-film"); }
+if (strong) gl = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+else box.classList.add("no-film"); // a still picture instead, see reel.css
 
 const film = gl && (() => {
   gl.toneMapping = THREE.ACESFilmicToneMapping;

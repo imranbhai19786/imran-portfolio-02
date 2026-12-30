@@ -2,6 +2,7 @@
 import { lenis, initMotion } from "./motion.js";
 import { shapeOf, sizeOf, thumb } from "../lib/work.js";
 import { hooks, openLightbox } from "../lib/lightbox.js";
+import { strong } from "../lib/gpu.js";
 
 initMotion();
 addEventListener("page:scroll", ({ detail: { y, now } }) => (lenis ? lenis.scrollTo(y, { immediate: !!now }) : scrollTo(0, y))); // asked for by React components
@@ -63,7 +64,10 @@ const waves = (() => {
   const u = (n) => gl.getUniformLocation(p, n), ut = u("t"), uy = u("y"), ur = u("r"), ul = u("l");
   const size = () => { c.width = Math.round(innerWidth / 4); c.height = Math.round(innerHeight / 4); gl.viewport(0, 0, c.width, c.height); };
   size(); addEventListener("resize", size);
-  return (t) => { gl.uniform1f(ut, t); gl.uniform1f(ul, isLight() ? 1 : 0); gl.uniform1f(uy, scrollY / innerHeight); gl.uniform1f(ur, innerWidth / innerHeight); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+  let drawn = "";
+  return (t) => {
+    if (!strong) { const now = [scrollY, isLight(), c.width, c.height].join(); if (now === drawn) return; drawn = now; t = 0; } // no graphics card: redraw only when something changed
+    gl.uniform1f(ut, t); gl.uniform1f(ul, isLight() ? 1 : 0); gl.uniform1f(uy, scrollY / innerHeight); gl.uniform1f(ur, innerWidth / innerHeight); gl.drawArrays(gl.TRIANGLES, 0, 3); };
 })();
 
 /* ---------- windows tilt and outline words slide with the scroll ---------- */

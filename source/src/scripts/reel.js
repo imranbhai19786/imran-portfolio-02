@@ -5,6 +5,7 @@ import { lenis, calm, $, clamp, mix, ease, thumb, shapeOf, pic, small, isLight, 
 
 import { WORK, show, swipe } from "./works.js";
 import { drawFilm } from "./hero.js";
+import { strong } from "../lib/gpu.js";
 
 /* ---------- 1. folder: a slow conveyor of work along an arc ---------- */
 const fan = $("works"), stage = $("fan"), fanSeen = watch(fan);
@@ -88,8 +89,9 @@ function drawScroll() {
 /* ---------- 5. wheel of projects ---------- */
 const pin = $("pin"), section = $("projects"), wheelSeen = watch(section), N = PROJECTS.length;
 const FRAME = ["#8B5CF6", "#D8B4FE", "#6D3BEB", "#F8F7FF", "#A77BFA"];
-const renderer = new THREE.WebGLRenderer({ canvas: $("wheel"), antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, small() ? 1.5 : 1.75));
+let renderer = null, painted = "", pictures = 0; // painted: what the last frame showed, used without a graphics card
+try { renderer = new THREE.WebGLRenderer({ canvas: $("wheel"), antialias: strong, alpha: true }); } catch { /* no WebGL at all: the names and buttons still work */ }
+renderer?.setPixelRatio(strong ? Math.min(devicePixelRatio, small() ? 1.5 : 1.75) : 0.75);
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(38, 1, 0.1, 60);
 cam.position.z = 11;
 const AREA = 7.6, RIM = 0.09; // every sheet has the same area but keeps the shape of its picture
@@ -106,7 +108,7 @@ function face(item, i, w, h) {
     g.clearRect(0, 0, W, H); g.fillStyle = col; g.beginPath(); g.roundRect(2, 2, W - 4, H - 4, 44); g.fill();
     g.save(); g.beginPath(); g.roundRect(b, b, W - 2 * b, H - 2 * b, 26); g.clip(); g.fillStyle = "#21143A"; g.fillRect(0, 0, W, H);
     if (img) g.drawImage(img, b, b, W - 2 * b, H - 2 * b);
-    g.restore(); t.needsUpdate = true;
+    g.restore(); t.needsUpdate = true; pictures++;
   };
   paint();
   const img = new Image(); img.onload = () => paint(img); img.src = thumb(item);
@@ -127,7 +129,7 @@ const glow = (() => {
   s.position.set(0, 0, -3); scene.add(s); return s;
 })();
 let vw = 1, vh = 1;
-function wheelSize() { const w = pin.clientWidth, h = pin.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); vh = 2 * 11 * Math.tan((19 * Math.PI) / 180); vw = vh * cam.aspect; }
+function wheelSize() { const w = pin.clientWidth, h = pin.clientHeight; renderer?.setSize(w, h, false); painted = ""; cam.aspect = w / h; cam.updateProjectionMatrix(); vh = 2 * 11 * Math.tan((19 * Math.PI) / 180); vw = vh * cam.aspect; }
 new ResizeObserver(wheelSize).observe(pin); wheelSize();
 
 const ticks = PROJECTS.map((p, i) => { const b = el("button", "", { type: "button", title: p.title }); b.setAttribute("aria-label", p.title); b.addEventListener("click", () => goTo(i)); $("ticks").append(b); return b; });
@@ -193,7 +195,11 @@ function drawWheel(t, dt) {
   });
   glow.material.blending = isLight() ? THREE.NormalBlending : THREE.AdditiveBlending; glow.position.x = cx; glow.position.y = cy; glow.material.rotation = t * 0.04; glow.material.opacity = 1 - kz * 0.8; glow.scale.setScalar((m ? 7 : 11) * (1 + Math.sin(t * 1.3) * 0.03));
   if (!caseOpen && !grab?.moved) { hot = hitPlate(); pin.classList.toggle("is-hot", !!hot); }
-  renderer.render(scene, cam);
+  if (!strong) { // draw a frame only when it differs from the last one
+    const now = [turn.toFixed(2), zoom.toFixed(2), hot?.userData.i, isLight(), pictures === PROJECTS.length * 2].join();
+    if (now === painted) return; painted = now;
+  }
+  renderer?.render(scene, cam);
 }
 
 /* ---------- 6. flyers: centre-focus gallery ---------- */
